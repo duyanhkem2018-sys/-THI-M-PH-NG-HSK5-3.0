@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUYỆN THI HSK5 – HSK 3.0</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="snow-container" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" onclick="showView('home')">
+        <span class="brand-icon">🎄</span>
+        <div>
+          <h1>LUYỆN THI HSK5 – HSK 3.0</h1>
+          <p class="subtitle">中文水平考试 HSK 3.0（五级）全真模拟试卷 1</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" id="nav-home" onclick="showView('home')">Trang chủ</button>
+        <button class="nav-btn" id="nav-history" onclick="showView('history')">Lịch sử làm bài</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TRANG CHỦ -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-badge">🎁 Phiên bản Giáng sinh vui tươi • Đề chuẩn HSK 3.0</div>
+        <h2>Chào mừng đến với Hệ thống Luyện thi Trực tuyến<br/><span>HSK 5 (3.0) – Đề Mô Phỏng Số 1</span></h2>
+        <p class="hero-desc">
+          Giữ nguyên 100% nội dung tiếng Trung giản thể từ đề thi gốc, tích hợp file âm thanh MP3, đồng hồ đếm ngược,
+          chế độ Luyện tập có giải thích chi tiết và chế độ Thi thử mô phỏng thi thật.
+        </p>
+
+        <div class="student-form-card">
+          <h3>🎅 Thông tin sinh viên (tùy chọn trước khi làm bài)</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="studentName">Họ và tên sinh viên</label>
+              <input type="text" id="studentName" placeholder="VD: Nguyễn Văn A" />
+            </div>
+            <div class="form-group">
+              <label for="studentId">Mã sinh viên</label>
+              <input type="text" id="studentId" placeholder="VD: SV2026001" />
+            </div>
+          </div>
+          <div class="mode-selector">
+            <label class="mode-card">
+              <input type="radio" name="examMode" value="practice" checked />
+              <div class="mode-content">
+                <span class="mode-title">✨ Chế độ 1: Luyện tập</span>
+                <span class="mode-desc">Kiểm tra đáp án & xem giải thích chi tiết sau từng câu hoặc khi hoàn thành.</span>
+              </div>
+            </label>
+            <label class="mode-card">
+              <input type="radio" name="examMode" value="exam" />
+              <div class="mode-content">
+                <span class="mode-title">⏱️ Chế độ 2: Thi thử</span>
+                <span class="mode-desc">Mô phỏng thi thật, ẩn đáp án, đếm ngược thời gian & tự động nộp bài khi hết giờ.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="start-grid">
+          <div class="area-card listening-card">
+            <div class="area-icon">🎧</div>
+            <h3>听力 — Nghe hiểu</h3>
+            <p>35 câu (Câu 1 – 35) • Khoảng 25 phút</p>
+            <ul>
+              <li>第一部分: Câu 1 – 19 (19 câu)</li>
+              <li>第二部分: Câu 20 – 35 (16 câu)</li>
+            </ul>
+            <button class="btn btn-red" onclick="startQuiz('listening')">Bắt đầu Nghe hiểu</button>
+          </div>
+
+          <div class="area-card reading-card">
+            <div class="area-icon">📖</div>
+            <h3>阅读 — Đọc hiểu</h3>
+            <p>35 câu (Câu 36 – 70) • 35 phút</p>
+            <ul>
+              <li>第一部分: Câu 36 – 45 (Điền từ)</li>
+              <li>第二部分: Câu 46 – 55 (Sắp xếp đoạn)</li>
+              <li>第三部分: Câu 56 – 70 (Đọc hiểu)</li>
+            </ul>
+            <button class="btn btn-green" onclick="startQuiz('reading')">Bắt đầu Đọc hiểu</button>
+          </div>
+        </div>
+
+        <div class="full-start-wrap">
+          <button class="btn btn-gold" onclick="startQuiz('all')">🎄 Bắt đầu làm trọn bộ Đề thi (70 câu • 60 phút)</button>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <h3>📌 Hướng dẫn sử dụng</h3>
+        <div class="guide-grid">
+          <div class="guide-item">
+            <strong>1. Chọn thông tin & chế độ:</strong> Nhập họ tên, mã sinh viên (tự động lưu lịch sử trên trình duyệt bằng LocalStorage) và chọn <em>Luyện tập</em> hoặc <em>Thi thử</em>.
+          </div>
+          <div class="guide-item">
+            <strong>2. Âm thanh phần Nghe:</strong> Đặt file <code>五级试卷1-听力录音.mp3</code> vào thư mục <code>audio/</code> cùng cấp với <code>index.html</code> để phát trực tiếp với thanh tiến trình, nút phát/tạm dừng/phát lại.
+          </div>
+          <div class="guide-item">
+            <strong>3. Đánh dấu & chuyển câu:</strong> Nhấn nút <em>Đánh dấu</em> cho câu chưa chắc chắn, dùng bảng số câu bên phải để nhảy nhanh đến câu bất kỳ.
+          </div>
+          <div class="guide-item">
+            <strong>4. Xem kết quả & xuất file:</strong> Sau khi nộp bài, hệ thống thống kê số câu đúng/sai/chưa làm, tỷ lệ chính xác, danh sách câu sai và cho phép xuất file <strong>CSV/Excel</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC LÀM BÀI -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-topbar">
+        <div class="topbar-left">
+          <span class="badge-mode" id="activeModeBadge">Chế độ Luyện tập</span>
+          <span class="badge-scope" id="activeScopeBadge">Trọn bộ 70 câu</span>
+        </div>
+        <div class="topbar-center">
+          <div class="timer-box" id="timerBox">⏱️ 60:00</div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-outline btn-sm" onclick="confirmBackHome()">← Trang chủ</button>
+          <button class="btn btn-red btn-sm" onclick="submitQuiz(false)">Nộp bài</button>
+        </div>
+      </div>
+
+      <div class="section-tabs" id="sectionTabs">
+        <button class="tab-btn active" id="tab-listening" onclick="switchSection('listening')">🎧 听力 (Nghe hiểu: 1–35)</button>
+        <button class="tab-btn" id="tab-reading" onclick="switchSection('reading')">📖 阅读 (Đọc hiểu: 36–70)</button>
+      </div>
+
+      <!-- Thanh Audio phần Nghe -->
+      <div class="audio-panel" id="audioPanel">
+        <div class="audio-header">
+          <span>🎧 <strong>Audio Phần Nghe hiểu:</strong> 五级试卷1-听力录音.mp3</span>
+          <span class="audio-hint" id="audioStatus">Sẵn sàng phát</span>
+        </div>
+        <audio id="listeningAudio" preload="metadata">
+          <source src="audio/五级试卷1-听力录音.mp3" type="audio/mpeg" />
+          Trình duyệt của bạn không hỗ trợ phát âm thanh HTML5.
+        </audio>
+        <div class="audio-controls">
+          <button class="btn btn-red btn-sm" id="playPauseBtn" onclick="toggleAudio()">▶ Phát</button>
+          <button class="btn btn-green btn-sm" onclick="replayAudio()">↺ Phát lại</button>
+          <input type="range" id="audioProgress" value="0" min="0" max="100" step="0.1" oninput="seekAudio(this.value)" />
+          <span class="audio-time" id="audioTime">00:00 / 00:00</span>
+        </div>
+        <p class="audio-note">Lưu ý: Nếu chưa có âm thanh, hãy kiểm tra file <code>audio/五级试卷1-听力录音.mp3</code> đã được đặt đúng thư mục.</p>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="questions-column" id="questionsContainer"></div>
+
+        <aside class="navigator-panel">
+          <div class="nav-panel-header">
+            <h4>🧭 Điều hướng câu hỏi</h4>
+            <p id="progressSummary">Đã làm: 0 / 70</p>
+          </div>
+          <div class="legend">
+            <span><i class="dot dot-answered"></i>Đã chọn</span>
+            <span><i class="dot dot-flagged"></i>Đánh dấu</span>
+            <span><i class="dot dot-correct"></i>Đúng</span>
+            <span><i class="dot dot-wrong"></i>Sai</span>
+          </div>
+          <div class="question-grid" id="questionNavigator"></div>
+          <div class="nav-panel-actions">
+            <button class="btn btn-red btn-block" onclick="submitQuiz(false)">✅ Hoàn thành & Nộp bài</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- KẾT QUẢ BÀI THI -->
+    <section id="view-result" class="view">
+      <div class="result-card">
+        <div class="result-header">
+          <h2>🎉 KẾT QUẢ BÀI THI</h2>
+          <p id="resultMeta"></p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box stat-total">
+            <span class="stat-label">Tổng số câu</span>
+            <span class="stat-value" id="statTotal">0</span>
+          </div>
+          <div class="stat-box stat-correct">
+            <span class="stat-label">Trả lời đúng</span>
+            <span class="stat-value" id="statCorrect">0</span>
+          </div>
+          <div class="stat-box stat-wrong">
+            <span class="stat-label">Trả lời sai</span>
+            <span class="stat-value" id="statWrong">0</span>
+          </div>
+          <div class="stat-box stat-unanswered">
+            <span class="stat-label">Chưa trả lời</span>
+            <span class="stat-value" id="statUnanswered">0</span>
+          </div>
+          <div class="stat-box stat-accuracy">
+            <span class="stat-label">Tỷ lệ chính xác</span>
+            <span class="stat-value" id="statAccuracy">0%</span>
+          </div>
+        </div>
+
+        <div class="split-stats">
+          <div class="split-box">
+            <h4>🎧 Phần Nghe hiểu (听力: 1–35)</h4>
+            <p id="statListening">—</p>
+          </div>
+          <div class="split-box">
+            <h4>📖 Phần Đọc hiểu (阅读: 36–70)</h4>
+            <p id="statReading">—</p>
+          </div>
+        </div>
+
+        <p class="score-note">
+          * Lưu ý: HSK 3.0 hiện chưa công bố công thức quy đổi thang điểm chính thức, vì vậy hệ thống hiển thị số câu đúng và tỷ lệ chính xác.
+        </p>
+
+        <div class="result-actions">
+          <button class="btn btn-green" onclick="exportCurrentCSV()">📥 Xuất kết quả CSV / Excel</button>
+          <button class="btn btn-red" onclick="retakeQuiz()">↺ Làm lại bài thi</button>
+          <button class="btn btn-outline" onclick="showView('history')">📜 Xem lịch sử làm bài</button>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <h3>❌ Danh sách các câu trả lời sai / chưa làm</h3>
+        <div id="wrongListContainer"></div>
+      </div>
+
+      <div class="review-card">
+        <h3>📋 Bảng đáp án toàn bộ đề thi</h3>
+        <div class="all-answers-grid" id="allAnswersGrid"></div>
+      </div>
+    </section>
+
+    <!-- LỊCH SỬ LÀM BÀI -->
+    <section id="view-history" class="view">
+      <div class="history-card">
+        <div class="history-header">
+          <div>
+            <h2>📜 Lịch sử làm bài trên thiết bị</h2>
+            <p>Dữ liệu được lưu cục bộ bằng LocalStorage trên trình duyệt của bạn.</p>
+          </div>
+          <div class="history-actions">
+            <button class="btn btn-green btn-sm" onclick="exportHistoryCSV()">📥 Xuất toàn bộ lịch sử CSV</button>
+            <button class="btn btn-outline btn-sm" onclick="clearHistory()">🗑️ Xóa lịch sử</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Thời gian</th>
+                <th>Họ tên</th>
+                <th>Mã SV</th>
+                <th>Chế độ</th>
+                <th>Phạm vi</th>
+                <th>Đúng / Tổng</th>
+                <th>Tỷ lệ</th>
+                <th>Nghe (听力)</th>
+                <th>Đọc (阅读)</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>🎄 LUYỆN THI HSK5 – HSK 3.0 • 中文水平考试 HSK 3.0（五级）全真模拟试卷 1 • Chúc bạn ôn thi thật tốt! 🎅</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
